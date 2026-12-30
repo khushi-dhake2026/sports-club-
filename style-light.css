@@ -1,0 +1,904 @@
+/* =====================================================
+   Clean Light Editorial Style (style-light.css)
+   Pure HTML & CSS - Zero JavaScript!
+   - Smooth cross-page transitions (@view-transition)
+   - Consistent navbar/hero height (no layout jumping)
+   - Soft, muted per-sport color schemes
+   ===================================================== */
+
+/* Enable smooth crossfade between linked HTML pages */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: 180ms ease-out both vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 260ms ease-in both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0.15; }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0.15; }
+  to   { opacity: 1; }
+}
+
+/* Gentle fallback fade-in for browsers without @view-transition */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Reserve scrollbar space so pages never jump sideways */
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+/* Default colors */
+:root {
+  --accent: #3d5a80;
+  --nav-bg: #2f4156;
+  --accent-soft: #eef2f6;
+  --accent-text: #ffffff;
+}
+
+/* ---------- Soft, Muted Per-Sport Color Schemes ---------- */
+/* Overlays share similar light brightness so page changes feel calm */
+body.theme-home {
+  --accent: #3d5a80;       /* Calm Slate Blue */
+  --nav-bg: #2f4156;
+  background-image: linear-gradient(rgba(246, 248, 250, 0.85), rgba(238, 242, 247, 0.90)),
+    url("images/bg-home.jpg");
+}
+
+body.theme-cricket {
+  --accent: #3b6998;       /* Muted Denim Blue */
+  --nav-bg: #2c4c6b;
+  background-image: linear-gradient(rgba(244, 248, 252, 0.84), rgba(233, 241, 248, 0.90)),
+    url("images/bg-cricket.jpg");
+}
+
+body.theme-football {
+  --accent: #3a7563;       /* Soft Sage Forest */
+  --nav-bg: #2b5448;
+  background-image: linear-gradient(rgba(244, 249, 247, 0.84), rgba(232, 242, 238, 0.90)),
+    url("images/bg-football.jpg");
+}
+
+body.theme-basketball {
+  --accent: #9c573d;       /* Muted Terracotta */
+  --nav-bg: #75412e;
+  background-image: linear-gradient(rgba(250, 246, 243, 0.85), rgba(244, 236, 230, 0.90)),
+    url("images/bg-basketball.jpg");
+}
+
+body.theme-tennis {
+  --accent: #477054;       /* Calm Moss Green */
+  --nav-bg: #34543e;
+  background-image: linear-gradient(rgba(245, 249, 245, 0.84), rgba(235, 242, 235, 0.90)),
+    url("images/bg-tennis.jpg");
+}
+
+body.theme-hockey {
+  --accent: #356c8a;       /* Soft Steel Blue */
+  --nav-bg: #284f66;
+  background-image: linear-gradient(rgba(243, 248, 251, 0.84), rgba(231, 240, 246, 0.90)),
+    url("images/bg-hockey.jpg");
+}
+
+body.theme-golf {
+  --accent: #566b3f;       /* Muted Olive Sage */
+  --nav-bg: #3f4f2e;
+  background-image: linear-gradient(rgba(247, 249, 243, 0.85), rgba(238, 242, 231, 0.90)),
+    url("images/bg-golf.jpg");
+}
+
+body.theme-academics {
+  --accent: #5f5082;       /* Soft Slate Plum */
+  --nav-bg: #463b61;
+  background-image: linear-gradient(rgba(247, 246, 250, 0.85), rgba(238, 236, 245, 0.90)),
+    url("images/bg-home.jpg");
+}
+
+body.theme-favorites {
+  --accent: #8f475c;       /* Muted Dusty Rose */
+  --nav-bg: #6b3445;
+  background-image: linear-gradient(rgba(250, 245, 247, 0.85), rgba(244, 235, 238, 0.90)),
+    url("images/bg-home.jpg");
+}
+
+body.theme-search {
+  --accent: #386b75;       /* Soft Slate Teal */
+  --nav-bg: #294f57;
+  background-image: linear-gradient(rgba(244, 249, 250, 0.85), rgba(233, 241, 243, 0.90)),
+    url("images/bg-home.jpg");
+}
+
+/* ---------- Base Page Styling ---------- */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #24303c;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f3f5f8;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Consistent Top Navigation Bar ---------- */
+.navbar {
+  background-color: var(--nav-bg);
+  min-height: 60px;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  view-transition-name: main-navbar;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.nav-links a.active {
+  background-color: #ffffff;
+  color: var(--nav-bg);
+  font-weight: 600;
+}
+
+/* ---------- Main Container ---------- */
+.container {
+  max-width: 1100px;
+  width: 92%;
+  margin: 28px auto;
+  flex: 1;
+  animation: pageFadeIn 0.35s ease;
+}
+
+/* ---------- Consistent Calm Hero Banner ---------- */
+.hero {
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  min-height: 195px;
+  padding: 34px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 26px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--accent);
+  background-color: rgba(0, 0, 0, 0.04);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 0 auto 16px;
+  color: #475569;
+  font-size: 15.5px;
+}
+
+/* ---------- Calm Info Box ---------- */
+.info-box {
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.info-box h2 {
+  color: var(--accent);
+  font-size: 22px;
+  margin-bottom: 12px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.info-box p {
+  margin-bottom: 10px;
+  color: #475569;
+}
+
+.note-box {
+  background-color: #f8fafc;
+  border-left: 3px solid var(--accent);
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 26px 0 16px;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 8px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+  color: #1e293b;
+}
+
+.section-heading span {
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.section-title {
+  font-size: 22px;
+  color: #1e293b;
+  display: block;
+  padding: 0 0 8px 12px;
+  border-left: 4px solid var(--accent);
+  margin: 26px 0 16px;
+}
+
+/* ---------- Home Page: "What You'll Find Here" Overview ---------- */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.overview-item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.overview-item h3 {
+  font-size: 16px;
+  color: #1e293b;
+  margin-bottom: 5px;
+}
+
+.overview-item p {
+  font-size: 13.5px;
+  color: #64748b;
+  margin-bottom: 0;
+}
+
+/* ---------- Quick Jump Pills (Academics Page) ---------- */
+.sport-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sport-pill {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.sport-pill:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.pill-cricket    { background-color: #3b6998; }
+.pill-football   { background-color: #3a7563; }
+.pill-basketball { background-color: #9c573d; }
+.pill-tennis     { background-color: #477054; }
+.pill-hockey     { background-color: #356c8a; }
+.pill-golf       { background-color: #566b3f; }
+
+/* ---------- Quick Facts Grid ---------- */
+.fact-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 16px 0 6px;
+}
+
+.fact-item {
+  background-color: #f8fafc;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid var(--accent);
+}
+
+.fact-item strong {
+  display: block;
+  font-size: 11.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+/* ---------- Refined Tactile Buttons ---------- */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.btn-group-left {
+  justify-content: flex-start;
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+  filter: brightness(1.05);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn-primary   { background-color: var(--accent); color: #ffffff; }
+.btn-secondary { background-color: #ffffff; color: #334155; border-color: #cbd5e1; }
+.btn-wiki      { background-color: #3b6998; color: #ffffff; }
+.btn-yt        { background-color: #b44343; color: #ffffff; }
+.btn-google    { background-color: #3a7563; color: #ffffff; }
+.btn-academics { background-color: #5f5082; color: #ffffff; }
+.btn-sm        { padding: 6px 12px; font-size: 12.5px; }
+
+/* ---------- Pure CSS Like Button (Checkbox Toggle - No JS!) ---------- */
+.like-checkbox { display: none; }
+
+.like-label {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  user-select: none;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.like-label:hover {
+  border-color: #94a3b8;
+}
+
+.like-label:active {
+  transform: translateY(1px);
+}
+
+.like-label::before { content: "♡ Like"; }
+
+.like-checkbox:checked + .like-label {
+  background-color: #a1415c;
+  border-color: #8f364f;
+  color: #ffffff;
+}
+
+.like-checkbox:checked + .like-label::before { content: "♥ Liked"; }
+
+/* ---------- Calm, Tactile Clickable Sport Cards (Home Page) ---------- */
+.sport-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.sport-tile {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background-color: #ffffff;
+  border: 1px solid #dce3ec;
+  border-top: 5px solid var(--tile-color, #3d5a80);
+  border-radius: 12px;
+  overflow: hidden;
+  color: #1f2937;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sport-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 22px rgba(15, 23, 42, 0.11);
+  border-color: var(--tile-color, #3d5a80);
+}
+
+.sport-tile:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.10);
+}
+
+.sport-tile-img-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 170px;
+}
+
+.sport-tile-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.sport-tile:hover .sport-tile-img-wrap img {
+  transform: scale(1.04);
+}
+
+.sport-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--tile-color, #3d5a80);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.sport-tile-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sport-tile-body h3 {
+  font-size: 21px;
+  color: var(--tile-color, #3d5a80);
+  margin-bottom: 6px;
+}
+
+.sport-tile-body p {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.sport-tile-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  border-radius: 7px;
+  background-color: #f1f5f9;
+  color: var(--tile-color, #3d5a80);
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sport-tile:hover .sport-tile-cta {
+  background-color: var(--tile-color, #3d5a80);
+  color: #ffffff;
+}
+
+/* Muted sport card colors matching each sport's page theme */
+.tile-cricket    { --tile-color: #3b6998; }
+.tile-football   { --tile-color: #3a7563; }
+.tile-basketball { --tile-color: #9c573d; }
+.tile-tennis     { --tile-color: #477054; }
+.tile-hockey     { --tile-color: #356c8a; }
+.tile-golf       { --tile-color: #566b3f; }
+
+/* ---------- Player Cards Grid ---------- */
+/* Horizontal magazine-style cards so portrait photos display in full without cropping */
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.player-card {
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.player-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10);
+}
+
+.player-card img {
+  flex: 0 0 210px;
+  width: 210px;
+  min-height: 280px;
+  max-height: 310px;
+  height: auto;
+  align-self: stretch;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  padding: 6px;
+  background-color: #f1f5f9;
+  border-right: 1px solid #e2e8f0;
+}
+
+.player-info {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.player-info h3 {
+  font-size: 19px;
+  color: #1e293b;
+  margin-bottom: 3px;
+}
+
+.player-role {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.player-info p {
+  font-size: 13.5px;
+  color: #475569;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.player-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.badge-current { background-color: #3a7563; color: #ffffff; }
+.badge-veteran { background-color: #9c6b30; color: #ffffff; }
+
+.player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+/* ---------- Academics Page Styles ---------- */
+.roadmap-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.roadmap-step {
+  background-color: #f8f7fb;
+  border: 1px solid #d9d3e6;
+  border-top: 3px solid #5f5082;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #475569;
+}
+
+.roadmap-step span {
+  display: inline-block;
+  background-color: #5f5082;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.roadmap-step strong {
+  display: block;
+  color: #362c4f;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.academy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.academy-card {
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e2e8f0;
+  border-top: 5px solid var(--acad-color, #5f5082);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+.academy-card h3 {
+  font-size: 21px;
+  color: var(--acad-color, #5f5082);
+  margin-bottom: 4px;
+}
+
+.academy-body-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.step-list {
+  list-style: none;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.step-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  color: #334155;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 23px;
+  height: 23px;
+  line-height: 23px;
+  text-align: center;
+  border-radius: 50%;
+  background-color: var(--acad-color, #5f5082);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.academy-meta {
+  background-color: #f8fafc;
+  border-left: 3px solid var(--acad-color, #5f5082);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.acad-cricket    { --acad-color: #3b6998; }
+.acad-football   { --acad-color: #3a7563; }
+.acad-basketball { --acad-color: #9c573d; }
+.acad-tennis     { --acad-color: #477054; }
+.acad-hockey     { --acad-color: #356c8a; }
+.acad-golf       { --acad-color: #566b3f; }
+
+/* ---------- Search Page Styles ---------- */
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.search-card {
+  background-color: #f8fafc;
+  border: 1px solid #dce3ec;
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.search-card h3 { color: var(--accent); margin-bottom: 6px; }
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 170px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.player-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 13.5px;
+}
+
+.player-table th,
+.player-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.player-table th {
+  color: var(--accent);
+  background-color: #f8fafc;
+}
+
+.player-table a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.player-table a:hover { text-decoration: underline; }
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--nav-bg);
+  text-align: center;
+  padding: 16px 20px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 24px;
+}
+
+footer a { color: #e2e8f0; text-decoration: none; }
+footer a:hover { text-decoration: underline; color: #ffffff; }
+
+/* ---------- Mobile & Tablet Responsive ---------- */
+@media (max-width: 960px) {
+  .player-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .navbar { flex-direction: column; text-align: center; }
+  .hero h1 { font-size: 27px; }
+  .nav-links { justify-content: center; }
+  .sport-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .player-card {
+    flex-direction: column;
+    border-left: 1px solid #e2e8f0;
+    border-top: 4px solid var(--accent);
+  }
+  .player-card img {
+    flex: none;
+    width: 100%;
+    height: 300px;
+    min-height: 0;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+}

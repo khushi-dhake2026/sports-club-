@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorite Players - Sports World</title>
+  <link rel="stylesheet" href="style-light.css">
+</head>
+<body class="theme-favorites">
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">Sports World</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cricket.html">Cricket</a></li>
+      <li><a href="football.html">Football</a></li>
+      <li><a href="basketball.html">Basketball</a></li>
+      <li><a href="tennis.html">Tennis</a></li>
+      <li><a href="hockey.html">Hockey</a></li>
+      <li><a href="golf.html">Golf</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="favorites.html" class="active">Favorites</a></li>
+      <li><a href="search.html">Search</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <section class="hero">
+      <span class="eyebrow">Curated Highlights</span>
+      <h1>Favorite Players</h1>
+      <p>Top fan-favorite icons picked from all six sports—Cricket, Football, Basketball, Tennis, Hockey, and Golf.</p>
+      <div class="btn-group">
+        <a href="index.html#choose-sport" class="btn btn-primary">Browse All Sports</a>
+        <a href="search.html" class="btn btn-secondary">Search More Players</a>
+      </div>
+    </section>
+
+    <section class="info-box">
+      <h2>About This Pure HTML &amp; CSS Favorites Tab</h2>
+      <p>
+        This website uses <strong>zero JavaScript</strong>—every Like button works using a pure CSS checkbox
+        (<code>:checked</code> selector). Below is our curated hall of fan-favorite legends where you can
+        toggle your likes directly.
+      </p>
+      <div class="note-box">
+        <strong>Note:</strong> Because pure HTML &amp; CSS cannot store data across different pages or browser refreshes
+        (that requires JavaScript <code>localStorage</code> or a backend database), the Like buttons toggle visually
+        on the current page while you browse.
+      </div>
+    </section>
+
+    <h2 class="section-title">All-Time Fan Favorites</h2>
+    <section class="player-grid">
+
+      <div class="player-card">
+        <img src="images/virat-kohli.jpg" alt="Virat Kohli">
+        <div class="player-info">
+          <span class="player-badge badge-current">Cricket</span>
+          <h3>Virat Kohli</h3>
+          <div class="player-role">Top-Order Batter (India)</div>
+          <p>Modern batting icon loved worldwide for his passion, fitness, and match-winning run chases.</p>
+          <div class="player-actions">
+            <input type="checkbox" id="fav-virat" class="like-checkbox" checked>
+            <label for="fav-virat" class="like-label"></label>
+            <a class="btn btn-wiki btn-sm" href="https://en.wikipedia.org/wiki/Virat_Kohli" target="_blank" rel="noopener">Wikipedia</a>
+            <a class="btn btn-yt btn-sm" href="https://www.youtube.com/results?search_query=Virat+Kohli+best+innings+highlights" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn btn-secondary btn-sm" href="cricket.html">Cricket Page</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <img src="images/lionel-messi.jpg" alt="Lionel Messi">
+        <div class="player-info">
+          <span class="player-badge badge-current">Football</span>
+          <h3>Lionel Messi</h3>
+          <div class="player-role">Forward (Argentina)</div>
+          <p>Eight-time Ballon d'Or winner and 2022 World Cup champion admired across every continent.</p>
+          <div class="player-actions">
+            <input type="checkbox" id="fav-messi" class="like-checkbox" checked>
+            <label for="fav-messi" class="like-label"></label>
+            <a class="btn btn-wiki btn-sm" href="https://en.wikipedia.org/wiki/Lionel_Messi" target="_blank" rel="noopener">Wikipedia</a>
+            <a class="btn btn-yt btn-sm" href="https://www.youtube.com/results?search_query=Lionel+Messi+best+goals+and+skills" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn btn-secondary btn-sm" href="football.html">Football Page</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <img src="images/michael-jordan.jpg" alt="Michael Jordan">
+        <div class="player-info">
+          <span class="player-badge badge-veteran">Basketball</span>
+          <h3>Michael Jordan</h3>
+          <div class="player-role">Shooting Guard (USA)</div>
+          <p>Six-time NBA champion who transformed basketball into a worldwide phenomenon.</p>
+          <div class="player-actions">
+            <input type="checkbox" id="fav-jordan" class="like-checkbox" checked>
+            <label for="fav-jordan" class="like-label"></label>
+            <a class="btn btn-wiki btn-sm" href="https://en.wikipedia.org/wiki/Michael_Jordan" target="_blank" rel="noopener">Wikipedia</a>
+            <a class="btn btn-yt btn-sm" href="https://www.youtube.com/results?search_query=Michael+Jordan+greatest+plays" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn btn-secondary btn-sm" href="basketball.html">Basketball Page</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <img src="images/serena-williams.png" alt="Serena Williams">
+        <div class="player-info">
+          <span class="player-badge badge-veteran">Tennis</span>
+          <h3>Serena Williams</h3>
+          <div class="player-role">Singles &amp; Doubles (USA)</div>
+          <p>Winner of 23 Open Era Grand Slam singles titles and one of the greatest champions in sports history.</p>
+          <div class="player-actions">
+            <input type="checkbox" id="fav-serena" class="like-checkbox" checked>
+            <label for="fav-serena" class="like-label"></label>
+            <a class="btn btn-wiki btn-sm" href="https://en.wikipedia.org/wiki/Serena_Williams" target="_blank" rel="noopener">Wikipedia</a>
+            <a class="btn btn-yt btn-sm" href="https://www.youtube.com/results?search_query=Serena+Williams+greatest+highlights" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn btn-secondary btn-sm" href="tennis.html">Tennis Page</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <img src="images/dhyan-chand.jpg" alt="Major Dhyan Chand">
+        <div class="player-info">
+          <span class="player-badge badge-veteran">Hockey</span>
+          <h3>Major Dhyan Chand</h3>
+          <div class="player-role">Centre Forward (India)</div>
+          <p>The Wizard of Hockey who won three Olympic gold medals (1928, 1932, 1936) and inspired a nation.</p>
+          <div class="player-actions">
+            <input type="checkbox" id="fav-dhyan" class="like-checkbox" checked>
+            <label for="fav-dhyan" class="like-label"></label>
+            <a class="btn btn-wiki btn-sm" href="https://en.wikipedia.org/wiki/Dhyan_Chand" target="_blank" rel="noopener">Wikipedia</a>
+            <a class="btn btn-yt btn-sm" href="https://www.youtube.com/results?search_query=Major+Dhyan+Chand+hockey+legend" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn btn-secondary btn-sm" href="hockey.html">Hockey Page</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <img src="images/tiger-woods.jpg" alt="Tiger Woods">
+        <div class="player-info">
+          <span class="player-badge badge-veteran">Golf</span>
+          <h3>Tiger Woods</h3>
+          <div class="player-role">Professional Golfer (USA)</div>
+          <p>Winner of 15 major championships who transformed modern golf into a global spectacle.</p>
+          <div class="player-actions">
+            <input type="checkbox" id="fav-tiger" class="like-checkbox" checked>
+            <label for="fav-tiger" class="like-label"></label>
+            <a class="btn btn-wiki btn-sm" href="https://en.wikipedia.org/wiki/Tiger_Woods" target="_blank" rel="noopener">Wikipedia</a>
+            <a class="btn btn-yt btn-sm" href="https://www.youtube.com/results?search_query=Tiger+Woods+greatest+shots+highlights" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn btn-secondary btn-sm" href="golf.html">Golf Page</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Sports World Mini Project | Favorites Tab (Pure HTML &amp; CSS) |
+      <a href="index.html">Home</a> |
+      <a href="search.html">Search Players</a>
+    </p>
+  </footer>
+
+</body>
+</html>

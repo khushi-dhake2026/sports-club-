@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Players - Sports World</title>
+  <link rel="stylesheet" href="style-light.css">
+</head>
+<body class="theme-search">
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">Sports World</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cricket.html">Cricket</a></li>
+      <li><a href="football.html">Football</a></li>
+      <li><a href="basketball.html">Basketball</a></li>
+      <li><a href="tennis.html">Tennis</a></li>
+      <li><a href="hockey.html">Hockey</a></li>
+      <li><a href="golf.html">Golf</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="favorites.html">Favorites</a></li>
+      <li><a href="search.html" class="active">Search</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <section class="hero">
+      <span class="eyebrow">Player Lookup • External &amp; Local</span>
+      <h1>Search Any Player</h1>
+      <p>
+        Looking for a player who is <strong>not</strong> listed on our 6 sport pages? Use these pure HTML
+        search forms to look up any athlete directly on <strong>Wikipedia</strong>, <strong>YouTube</strong>,
+        or <strong>Google</strong>—with zero JavaScript!
+      </p>
+    </section>
+
+    <!-- Pure HTML GET Search Forms -->
+    <section class="info-box">
+      <h2>Search Outside Our Website</h2>
+      <p>Type any player's name (like Cristiano Ronaldo, Rohit Sharma, PV Sindhu, or Neeraj Chopra) and press Search:</p>
+
+      <div class="search-grid">
+
+        <!-- Wikipedia Search Form -->
+        <div class="search-card">
+          <h3>Wikipedia Search</h3>
+          <p>Read full biography, records, and career stats.</p>
+          <form class="search-form" action="https://en.wikipedia.org/w/index.php" method="get" target="_blank">
+            <input type="text" name="search" class="search-input" placeholder="e.g. Cristiano Ronaldo" required>
+            <button type="submit" class="btn btn-wiki">Search</button>
+          </form>
+        </div>
+
+        <!-- YouTube Search Form -->
+        <div class="search-card">
+          <h3>YouTube Highlights</h3>
+          <p>Watch best match highlights, goals, and skills.</p>
+          <form class="search-form" action="https://www.youtube.com/results" method="get" target="_blank">
+            <input type="text" name="search_query" class="search-input" placeholder="e.g. Rohit Sharma 264" required>
+            <button type="submit" class="btn btn-yt">Search</button>
+          </form>
+        </div>
+
+        <!-- Google Search Form -->
+        <div class="search-card">
+          <h3>Google Search</h3>
+          <p>Find latest news, photos, and player profiles.</p>
+          <form class="search-form" action="https://www.google.com/search" method="get" target="_blank">
+            <input type="text" name="q" class="search-input" placeholder="e.g. Neeraj Chopra" required>
+            <button type="submit" class="btn btn-google">Search</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Quick Links for Popular Players Outside Our Site -->
+    <section class="info-box">
+      <h2>Popular Athletes Not Listed on Our Pages</h2>
+      <p>Quick Wikipedia &amp; YouTube shortcuts:</p>
+      <div class="btn-group btn-group-left">
+        <a href="https://en.wikipedia.org/wiki/Cristiano_Ronaldo" target="_blank" rel="noopener" class="btn btn-wiki btn-sm">Cristiano Ronaldo (Wiki)</a>
+        <a href="https://en.wikipedia.org/wiki/Rohit_Sharma" target="_blank" rel="noopener" class="btn btn-wiki btn-sm">Rohit Sharma (Wiki)</a>
+        <a href="https://en.wikipedia.org/wiki/P._V._Sindhu" target="_blank" rel="noopener" class="btn btn-wiki btn-sm">PV Sindhu (Wiki)</a>
+        <a href="https://en.wikipedia.org/wiki/Neeraj_Chopra" target="_blank" rel="noopener" class="btn btn-wiki btn-sm">Neeraj Chopra (Wiki)</a>
+        <a href="https://en.wikipedia.org/wiki/Rafael_Nadal" target="_blank" rel="noopener" class="btn btn-wiki btn-sm">Rafael Nadal (Wiki)</a>
+      </div>
+    </section>
+
+    <!-- Full Directory of Players Inside Our Website -->
+    <section class="info-box">
+      <h2>All 24 Players Included on Our Website</h2>
+      <div class="table-wrap">
+      <table class="player-table">
+        <thead>
+          <tr>
+            <th>Player Name</th>
+            <th>Sport</th>
+            <th>Category</th>
+            <th>Page</th>
+            <th>Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Virat Kohli</td><td>Cricket</td><td>Current Star</td><td><a href="cricket.html">Cricket</a></td><td><a href="https://en.wikipedia.org/wiki/Virat_Kohli" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Virat+Kohli+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Jasprit Bumrah</td><td>Cricket</td><td>Current Star</td><td><a href="cricket.html">Cricket</a></td><td><a href="https://en.wikipedia.org/wiki/Jasprit_Bumrah" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Jasprit+Bumrah+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Sachin Tendulkar</td><td>Cricket</td><td>Veteran Legend</td><td><a href="cricket.html">Cricket</a></td><td><a href="https://en.wikipedia.org/wiki/Sachin_Tendulkar" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Sachin+Tendulkar+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>MS Dhoni</td><td>Cricket</td><td>Veteran Legend</td><td><a href="cricket.html">Cricket</a></td><td><a href="https://en.wikipedia.org/wiki/MS_Dhoni" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=MS+Dhoni+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Lionel Messi</td><td>Football</td><td>Current Star</td><td><a href="football.html">Football</a></td><td><a href="https://en.wikipedia.org/wiki/Lionel_Messi" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Lionel+Messi+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Kylian Mbappé</td><td>Football</td><td>Current Star</td><td><a href="football.html">Football</a></td><td><a href="https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Kylian+Mbappe+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Pelé</td><td>Football</td><td>Veteran Legend</td><td><a href="football.html">Football</a></td><td><a href="https://en.wikipedia.org/wiki/Pel%C3%A9" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Pele+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Diego Maradona</td><td>Football</td><td>Veteran Legend</td><td><a href="football.html">Football</a></td><td><a href="https://en.wikipedia.org/wiki/Diego_Maradona" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Diego+Maradona+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>LeBron James</td><td>Basketball</td><td>Current Star</td><td><a href="basketball.html">Basketball</a></td><td><a href="https://en.wikipedia.org/wiki/LeBron_James" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=LeBron+James+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Stephen Curry</td><td>Basketball</td><td>Current Star</td><td><a href="basketball.html">Basketball</a></td><td><a href="https://en.wikipedia.org/wiki/Stephen_Curry" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Stephen+Curry+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Michael Jordan</td><td>Basketball</td><td>Veteran Legend</td><td><a href="basketball.html">Basketball</a></td><td><a href="https://en.wikipedia.org/wiki/Michael_Jordan" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Michael+Jordan+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Kobe Bryant</td><td>Basketball</td><td>Veteran Legend</td><td><a href="basketball.html">Basketball</a></td><td><a href="https://en.wikipedia.org/wiki/Kobe_Bryant" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Kobe+Bryant+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Novak Djokovic</td><td>Tennis</td><td>Current Star</td><td><a href="tennis.html">Tennis</a></td><td><a href="https://en.wikipedia.org/wiki/Novak_Djokovic" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Novak+Djokovic+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Carlos Alcaraz</td><td>Tennis</td><td>Current Star</td><td><a href="tennis.html">Tennis</a></td><td><a href="https://en.wikipedia.org/wiki/Carlos_Alcaraz" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Carlos+Alcaraz+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Roger Federer</td><td>Tennis</td><td>Veteran Legend</td><td><a href="tennis.html">Tennis</a></td><td><a href="https://en.wikipedia.org/wiki/Roger_Federer" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Roger+Federer+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Serena Williams</td><td>Tennis</td><td>Veteran Legend</td><td><a href="tennis.html">Tennis</a></td><td><a href="https://en.wikipedia.org/wiki/Serena_Williams" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Serena+Williams+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Harmanpreet Singh</td><td>Hockey</td><td>Current Star</td><td><a href="hockey.html">Hockey</a></td><td><a href="https://en.wikipedia.org/wiki/Harmanpreet_Singh" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Harmanpreet+Singh+hockey+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Manpreet Singh</td><td>Hockey</td><td>Current Star</td><td><a href="hockey.html">Hockey</a></td><td><a href="https://en.wikipedia.org/wiki/Manpreet_Singh_(field_hockey)" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Manpreet+Singh+hockey+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Major Dhyan Chand</td><td>Hockey</td><td>Veteran Legend</td><td><a href="hockey.html">Hockey</a></td><td><a href="https://en.wikipedia.org/wiki/Dhyan_Chand" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Major+Dhyan+Chand+hockey+legend" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Dhanraj Pillay</td><td>Hockey</td><td>Veteran Legend</td><td><a href="hockey.html">Hockey</a></td><td><a href="https://en.wikipedia.org/wiki/Dhanraj_Pillay" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Dhanraj+Pillay+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Scottie Scheffler</td><td>Golf</td><td>Current Star</td><td><a href="golf.html">Golf</a></td><td><a href="https://en.wikipedia.org/wiki/Scottie_Scheffler" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Scottie+Scheffler+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Rory McIlroy</td><td>Golf</td><td>Current Star</td><td><a href="golf.html">Golf</a></td><td><a href="https://en.wikipedia.org/wiki/Rory_McIlroy" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Rory+McIlroy+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Tiger Woods</td><td>Golf</td><td>Veteran Legend</td><td><a href="golf.html">Golf</a></td><td><a href="https://en.wikipedia.org/wiki/Tiger_Woods" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Tiger+Woods+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+          <tr><td>Jack Nicklaus</td><td>Golf</td><td>Veteran Legend</td><td><a href="golf.html">Golf</a></td><td><a href="https://en.wikipedia.org/wiki/Jack_Nicklaus" target="_blank" rel="noopener">Wiki</a> | <a href="https://www.youtube.com/results?search_query=Jack+Nicklaus+highlights" target="_blank" rel="noopener">YT</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Sports World Mini Project | Search Players Page (Pure HTML &amp; CSS) |
+      <a href="index.html">Home</a> |
+      <a href="favorites.html">Favorites</a>
+    </p>
+  </footer>
+
+</body>
+</html>
